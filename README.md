@@ -145,5 +145,7 @@ The architecture profile describes target capabilities, not completed cloud work
   conversion behaviour, IAM, quotas or tag/audit coverage.
 - The intent preflight and budget alerts validate and notify; they do not enforce
   a spend cap or delete anything by themselves.
-- `docs/workload-delivery.md` still calls `2202e139` the current source pin;
-  `workload/source.json` is authoritative and pins `7e695d6`.
+- `workload/source.json` pins GCP source `7e695d6` and the Milesfoundry image
+  index `8b0dcf99…`, with GCP qualification in run `38659839420`. Retained AWS
+  promotion/rollback observations cover older source/image pairs; no AWS-hosted
+  observation qualifies the current lock. See [the delivery evidence boundary](docs/workload-delivery.md).

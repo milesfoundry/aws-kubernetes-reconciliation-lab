@@ -6,9 +6,13 @@ Current workflow/source pins use the Milesfoundry package
 `ghcr.io/milesfoundry/report-workshop@sha256:8b0dcf99cb782a04592fdc065201be0c14fe237282bb95118f7960f064c8c3c8`.
 The older `ghcr.io/talisman36935/report-workshop` references below are
 immutable historical qualification observations and rollback evidence. Do not
-rewrite those records; use the current source pin for new runs.
+rewrite those records; use the current source pin for new runs. The current
+source revision is `7e695d6791de82b9230e7ce3ab3621f6e4a56b72`, as recorded in
+[`workload/source.json`](../workload/source.json). Its GCP provenance is run
+[38659839420](https://github.com/milesfoundry/gcp-platform-delivery-lab/actions/runs/38659839420);
+no retained AWS-hosted promotion/rollback observation covers this current pair.
 
-## Current source-pin promotion — 2026-10-07
+## Historical source-pin promotion — 2026-10-07
 
 AWS Validate [37690653997](https://github.com/milesfoundry/aws-kubernetes-reconciliation-lab/actions/runs/37690653997)
 passed for the source/image lock at `2202e139`. Hosted qualification
@@ -16,7 +20,7 @@ passed for the source/image lock at `2202e139`. Hosted qualification
 passed baseline, candidate promotion, source/image rollback, and drift repair with
 three golden jobs in each phase. The baseline used GCP source `3b1abf3` and its
 immutable image; the candidate used source `2202e139` and image
-`ghcr.io/milesfoundry/report-workshop@sha256:8b0dcf99cb782a04592fdc065201be0c14fe237282bb95118f7960f064c8c3c8`.
+`ghcr.io/talisman36935/report-workshop@sha256:3c08b2754404fdc14dda81ee4e0bc9f9f640a3223ccd89988f19e74250c41816`.
 The [source-pinned observation](observations/a9ad22e/workload-gitops.json) records
 all phase-local jobs and exact pins. The independent validator passed; source
 rollback passed (not merely configuration rollback), migration preceded apps,

@@ -4,30 +4,33 @@ The shared source owns the Pub/Sub/GCS and SQS/S3 adapters and delivery renderer
 AWS consumes its immutable source and image in `workload/source.json`; it does not
 maintain a second application implementation. The delivery entry point requires
 a clean checkout of exactly that commit and a release record matching both pins.
-The current source pin is GCP source `2202e13962914f71e56b146ff7632282b9d04492` and
+The current source pin is GCP source `7e695d6791de82b9230e7ce3ab3621f6e4a56b72` and
 image index `ghcr.io/milesfoundry/report-workshop@sha256:8b0dcf99cb782a04592fdc065201be0c14fe237282bb95118f7960f064c8c3c8`.
-That exact source passed GCP Validate (`37687488181`) and publish/native-ARM/
-hosted-kind HA qualification (`37687979581`). Anonymous verification checked
-AMD64/ARM64 runtime content. The source-scoped records are in the
-[GCP qualification observation](https://github.com/milesfoundry/gcp-platform-delivery-lab/tree/main/docs/observations/2202e13).
-The HA experiment used three simulated workers on one hosted machine; no cloud was
-provisioned and no cloud-zone failure or signature verification was established.
-The previous source lock's AWS fixture validation passed at
-[37521913969](https://github.com/milesfoundry/aws-kubernetes-reconciliation-lab/actions/runs/37521913969).
-Its hosted promotion/rollback experiment passed at
-[37522142251](https://github.com/milesfoundry/aws-kubernetes-reconciliation-lab/actions/runs/37522142251);
-its exact per-phase source/image and gate results are in
-[`observations/bed9efd/workload-gitops.json`](observations/bed9efd/workload-gitops.json).
-These are historical consumer qualifications for the prior source/image pair. The
-current lock's hosted source/image promotion, rollback, drift, RBAC, network and
-cleanup qualification passed at
-[37690806373](https://github.com/milesfoundry/aws-kubernetes-reconciliation-lab/actions/runs/37690806373);
-its allowlisted observation is archived at
+[`workload/source.json`](../workload/source.json) is authoritative for both pins.
+That pair has GCP publish/native-ARM/hosted-kind HA evidence in
+[38659839420](https://github.com/milesfoundry/gcp-platform-delivery-lab/actions/runs/38659839420).
+It has no retained AWS-hosted promotion, rollback or drift-repair observation.
+The GCP result does not qualify the AWS consumer harness or live cloud operation.
+
+## Historical AWS qualifications
+
+Hosted source/image promotion, rollback, drift, RBAC, network and cleanup passed at
+[37690806373](https://github.com/milesfoundry/aws-kubernetes-reconciliation-lab/actions/runs/37690806373)
+for the earlier candidate GCP source `2202e13962914f71e56b146ff7632282b9d04492` and
+image `ghcr.io/talisman36935/report-workshop@sha256:3c08b2754404fdc14dda81ee4e0bc9f9f640a3223ccd89988f19e74250c41816`.
+Its exact baseline/candidate/rollback identities are retained in
 [`observations/a9ad22e/workload-gitops.json`](observations/a9ad22e/workload-gitops.json).
-The prior AWS record before that is archived at
-[`observations/372f432/workload-gitops.json`](observations/372f432/workload-gitops.json).
-Prior AWS delivery runs remain historical evidence. None of these runs is live AWS
-or EKS/CAPA/ACK qualification.
+This record does not cover the current lock. The experiment used three simulated
+workers on one hosted machine; it did not provision AWS or establish cloud-zone
+HA, EKS/CAPA/ACK behaviour, live IAM or independent cloud teardown.
+
+Earlier AWS fixture validation
+[37521913969](https://github.com/milesfoundry/aws-kubernetes-reconciliation-lab/actions/runs/37521913969)
+and promotion/rollback experiment
+[37522142251](https://github.com/milesfoundry/aws-kubernetes-reconciliation-lab/actions/runs/37522142251)
+remain historical evidence for their own source/image pairs, retained at
+[`observations/bed9efd/workload-gitops.json`](observations/bed9efd/workload-gitops.json)
+and [`observations/372f432/workload-gitops.json`](observations/372f432/workload-gitops.json).
 
 The local `management/workload-test` platform/migration/app resources are derived
 from the locked shared renderer. When advancing the lock, check out that exact
